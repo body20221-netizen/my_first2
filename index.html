@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Discrete Structures — Functions MCQ</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161f;
+    --card: #1a1e2c;
+    --border: #252a3a;
+    --accent: #6c8eff;
+    --accent2: #a78bfa;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e8ecf4;
+    --muted: #8892a4;
+    --easy: #4ade80;
+    --medium: #fbbf24;
+    --hard: #f87171;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── background glow blobs ── */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; }
+  .blob2 { width: 500px; height: 500px; background: var(--accent2); bottom: -150px; right: -150px; }
+
+  /* ── header ── */
+  header {
+    position: relative;
+    z-index: 2;
+    padding: 56px 40px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: italic;
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* ── stats bar ── */
+  .stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── progress ── */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(13, 15, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+  }
+
+  .progress-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .score-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  /* ── main ── */
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* ── section header ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0 8px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .section-label.easy { color: var(--easy); background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); }
+  .section-label.medium { color: var(--medium); background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.2); }
+  .section-label.hard { color: var(--hard); background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.2); }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── question card ── */
+  .qcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.25s;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .qcard:hover { border-color: rgba(108,142,255,0.3); }
+
+  .qcard.answered-correct { border-color: rgba(74,222,128,0.4); }
+  .qcard.answered-wrong   { border-color: rgba(248,113,113,0.3); }
+
+  .qcard-top {
+    padding: 24px 28px 20px;
+  }
+
+  .qnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .diff-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .diff-badge.easy   { color: var(--easy);   background: rgba(74,222,128,0.12); }
+  .diff-badge.medium { color: var(--medium); background: rgba(251,191,36,0.12); }
+  .diff-badge.hard   { color: var(--hard);   background: rgba(248,113,113,0.12); }
+
+  .qtext {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── diagram ── */
+  .diagram-wrap {
+    margin: 18px 0 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ── options ── */
+  .options {
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(108,142,255,0.07);
+  }
+
+  .opt:disabled { cursor: default; }
+
+  .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+
+  .opt-body { flex: 1; }
+  .opt-text { display: block; }
+
+  .opt-explain {
+    display: none;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    line-height: 1.55;
+  }
+
+  /* after answer */
+  .opt.correct {
+    border-color: var(--green);
+    background: rgba(74,222,128,0.07);
+  }
+  .opt.correct .opt-letter {
+    background: var(--green);
+    color: #0d1f14;
+    border-color: var(--green);
+  }
+  .opt.correct .opt-explain { display: block; color: rgba(74,222,128,0.75); }
+
+  .opt.wrong {
+    border-color: var(--red);
+    background: rgba(248,113,113,0.06);
+  }
+  .opt.wrong .opt-letter {
+    background: var(--red);
+    color: #1f0d0d;
+    border-color: var(--red);
+  }
+  .opt.wrong .opt-explain { display: block; color: rgba(248,113,113,0.75); }
+
+  .opt.neutral-reveal {
+    border-color: rgba(108,142,255,0.3);
+    background: rgba(108,142,255,0.04);
+  }
+  .opt.neutral-reveal .opt-explain { display: block; color: var(--muted); }
+  .opt.neutral-reveal .opt-letter { border-color: rgba(108,142,255,0.4); color: var(--accent); }
+
+  /* ── result bar ── */
+  .result-bar {
+    display: none;
+    padding: 12px 28px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    align-items: center;
+    gap: 10px;
+  }
+  .result-bar.show { display: flex; }
+  .result-bar.correct-bar { color: var(--green); background: rgba(74,222,128,0.04); }
+  .result-bar.wrong-bar   { color: var(--red);   background: rgba(248,113,113,0.04); }
+
+  /* ── final panel ── */
+  #final {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #final.show { display: block; }
+
+  #final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(108,142,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #final h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  #final .score-main {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 72px;
+    font-weight: 600;
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin: 24px 0 16px;
+  }
+
+  #final .grade {
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .breakdown-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .breakdown-item .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .breakdown-item .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .retry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .retry-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── math inline ── */
+  .math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92em;
+    color: var(--accent2);
+    background: rgba(167,139,250,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── svg diagrams ── */
+  .diagram-svg text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+  }
+
+  @media(max-width: 600px) {
+    header, main { padding-left: 20px; padding-right: 20px; }
+    .progress-wrap { padding-left: 20px; padding-right: 20px; }
+    .breakdown { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<header>
+  <div class="tag">DISCRETE STRUCTURES · LECTURE 8</div>
+  <h1>Functions<br/><em>Multiple Choice Quiz</em></h1>
+  <p class="subtitle">B O D Y EDITION</p>
+  <div class="stats">
+    <div class="stat"><span class="dot" style="background:var(--easy)"></span> 19 Easy</div>
+    <div class="stat"><span class="dot" style="background:var(--medium)"></span> 19 Medium</div>
+    <div class="stat"><span class="dot" style="background:var(--hard)"></span> 12 Hard</div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+    <div class="progress-label" id="pLabel">0 / 50</div>
+    <div class="score-badge" id="scoreBadge">Score: 0</div>
+  </div>
+</div>
+
+<main id="quizMain">
+</main>
+
+<div id="final" style="max-width:900px;margin:0 auto 80px;padding:20px 40px;">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(108,142,255,0.06) 0%,transparent 70%);pointer-events:none;"></div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:36px;font-weight:400;margin-bottom:8px;">Quiz Complete!</h2>
+    <div class="score-main" id="finalScore"></div>
+    <div class="grade" id="finalGrade"></div>
+    <div class="breakdown">
+      <div class="breakdown-item">
+        <span class="val" id="bCorrect" style="color:var(--green)"></span>
+        <span class="lbl">Correct</span>
+      </div>
+      <div class="breakdown-item">
+        <span class="val" id="bWrong" style="color:var(--red)"></span>
+        <span class="lbl">Wrong</span>
+      </div>
+      <div class="breakdown-item">
+        <span class="val" id="bPct" style="color:var(--accent)"></span>
+        <span class="lbl">Accuracy</span>
+      </div>
+    </div>
+    <button class="retry-btn" onclick="location.reload()">↺ Try Again</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+
+/* ═══════════════════  EASY  ═══════════════════ */
+{
+  diff:'easy', q:'What is a <b>set</b> in mathematics?',
+  opts:[
+    {t:'An ordered collection of objects', e:'Sets are <em>unordered</em> — order does not matter. {1,2,3} = {3,1,2}.'},
+    {t:'An unordered collection of distinct objects', e:'✓ Correct! A set is an unordered collection whose members are called elements. Duplicates are not counted.'},
+    {t:'A sequence of numbers', e:'A sequence is ordered and allows repetition — that is a list or tuple, not a set.'},
+    {t:'A function mapping inputs to outputs', e:'That is the definition of a function, not a set.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'Given a function <span class="math">f: A → B</span>, what is the <b>domain</b>?',
+  opts:[
+    {t:'The set B', e:'Set B is the co-domain, not the domain.'},
+    {t:'The range of f', e:'The range is the set of actual output values, which is a subset of B.'},
+    {t:'The set A', e:'✓ Correct! The domain is the set A — the set of all valid inputs for f.'},
+    {t:'The set of all images of A', e:'The set of all images of A is called the range (or image), not the domain.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'What is the <b>co-domain</b> of <span class="math">f: A → B</span>?',
+  opts:[
+    {t:'The set A', e:'Set A is the domain.'},
+    {t:'The set B', e:'✓ Correct! The co-domain is the set B — the set of all possible output values.'},
+    {t:'The set of elements actually mapped to', e:'That describes the range, which may be a proper subset of B.'},
+    {t:'The set of pre-images', e:'Pre-images are elements of the domain A, not a separate set.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'For <span class="math">f: A → B</span>, the <b>range</b> (image) of f is:',
+  opts:[
+    {t:'Always equal to B', e:'The range equals B only when f is surjective (onto). Generally range ⊆ B.'},
+    {t:'The set of all elements b ∈ B such that b = f(a) for some a ∈ A', e:'✓ Correct! The range is the set of elements of B that are actually assigned by f.'},
+    {t:'The set A itself', e:'A is the domain. The range lives inside B.'},
+    {t:'The empty set', e:'Unless A is empty, the range is non-empty.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'If <span class="math">f(a) = b</span>, then b is called the ____ of a.',
+  opts:[
+    {t:'Pre-image', e:'a is the pre-image of b, not the other way around.'},
+    {t:'Domain', e:'Domain is the entire set A, not a single value.'},
+    {t:'Image', e:'✓ Correct! b = f(a) means b is the image of a under f.'},
+    {t:'Co-domain', e:'Co-domain is the entire set B.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'If <span class="math">f(a) = b</span>, then a is called the ____ of b.',
+  opts:[
+    {t:'Image', e:'b = f(a) so b is the image. a is the input.'},
+    {t:'Pre-image', e:'✓ Correct! a is a pre-image of b because f maps a to b.'},
+    {t:'Range', e:'The range is a set of values, not a single input element.'},
+    {t:'Co-domain element', e:'Co-domain refers to B. a belongs to the domain A.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'How many elements does the power set of <span class="math">S = {1, 2, 3}</span> have?',
+  opts:[
+    {t:'3', e:'That is just |S|. The power set has 2^|S| elements.'},
+    {t:'6', e:'6 = 2×3, not correct. Use 2^3 = 8.'},
+    {t:'8', e:'✓ Correct! |P(S)| = 2^3 = 8. The subsets are ∅, {1},{2},{3},{1,2},{1,3},{2,3},{1,2,3}.'},
+    {t:'9', e:'9 = 3^2, not the right formula. The power set size is 2^n.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'If <span class="math">A = {1,2}</span> and <span class="math">B = {a,b,c}</span>, how many elements does <span class="math">A × B</span> contain?',
+  opts:[
+    {t:'2', e:'|A × B| = |A| × |B|, not |A| + |B| (which would also be 5 here).'},
+    {t:'5', e:'|A| + |B| = 5 but Cartesian product uses multiplication: |A| × |B| = 6.'},
+    {t:'6', e:'✓ Correct! |A × B| = 2 × 3 = 6. The pairs are (1,a),(1,b),(1,c),(2,a),(2,b),(2,c).'},
+    {t:'8', e:'8 = 2^3, which is the power set size, not the Cartesian product here.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'Which notation means "f is a function from X to Y"?',
+  opts:[
+    {t:'f: Y → X', e:'That means a function from Y to X — the direction is reversed.'},
+    {t:'f: X → Y', e:'✓ Correct! f: X → Y means f maps elements of X to elements of Y.'},
+    {t:'f(X) = Y', e:'This is not standard notation for declaring a function type.'},
+    {t:'X ⊆ Y', e:'This means X is a subset of Y — an entirely different concept.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'For a function <span class="math">f</span>, every element in the <b>domain</b> must be assigned:',
+  opts:[
+    {t:'No element in the co-domain', e:'Every element must be assigned exactly one output. Assigning none violates the definition.'},
+    {t:'At least two elements in the co-domain', e:'Assigning multiple outputs to one input also violates the definition of a function.'},
+    {t:'Exactly one element in the co-domain', e:'✓ Correct! A function assigns exactly one output to each input.'},
+    {t:'All elements of the co-domain', e:'One input need only map to one output, not all outputs.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'A function is called <b>one-to-one (injective)</b> if:',
+  opts:[
+    {t:'Every element of the co-domain is mapped to', e:'That is the definition of onto (surjective), not injective.'},
+    {t:'Different inputs always produce different outputs', e:'✓ Correct! Injective means a ≠ b ⟹ f(a) ≠ f(b), i.e. distinct inputs give distinct outputs.'},
+    {t:'Every input maps to itself', e:'That describes the identity function, which is a special case.'},
+    {t:'The range equals the co-domain', e:'Range = co-domain means surjective, not necessarily injective.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'A function is called <b>onto (surjective)</b> if:',
+  opts:[
+    {t:'Every element of the domain maps to a unique output', e:'Unique output describes injective. Surjective is about covering the co-domain.'},
+    {t:'The function has an inverse', e:'Having an inverse requires bijection (both injective and surjective).'},
+    {t:'For every y ∈ B there exists x ∈ A with f(x) = y', e:'✓ Correct! Surjective means every element of the co-domain is hit by at least one domain element.'},
+    {t:'The domain and co-domain have the same size', e:'Same size is necessary but not sufficient; the function must actually cover B.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'A <b>bijection</b> is a function that is:',
+  opts:[
+    {t:'Only injective', e:'Bijection requires both injective and surjective.'},
+    {t:'Only surjective', e:'Bijection requires both injective and surjective.'},
+    {t:'Both injective and surjective', e:'✓ Correct! Bijection = one-to-one correspondence = injective + surjective.'},
+    {t:'Neither injective nor surjective', e:'That is simply a general function with no special properties.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'The set <span class="math">A</span> is a <b>subset</b> of <span class="math">B</span> if:',
+  opts:[
+    {t:'Every element of B is also in A', e:'That would mean B ⊆ A, not A ⊆ B.'},
+    {t:'Every element of A is also in B', e:'✓ Correct! A ⊆ B means ∀x (x ∈ A → x ∈ B).'},
+    {t:'A and B have the same number of elements', e:'Same cardinality does not imply subset relationship.'},
+    {t:'A and B share at least one element', e:'Sharing an element means they intersect, which is weaker than subset.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'A <b>proper subset</b> A ⊂ B means:',
+  opts:[
+    {t:'A ⊆ B and A = B', e:'If A = B then A is a subset but NOT a proper subset.'},
+    {t:'A ⊆ B and A ≠ B', e:'✓ Correct! A proper subset is a subset that is strictly smaller — A ⊆ B but A ≠ B.'},
+    {t:'A and B are disjoint', e:'Disjoint means A ∩ B = ∅, completely different from proper subset.'},
+    {t:'B ⊆ A', e:'That would make A a superset of B.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'Which of the following is <b>NOT</b> a valid function from <span class="math">A = {1,2}</span> to <span class="math">B = {a,b}</span>?',
+  opts:[
+    {t:'f(1) = a, f(2) = b', e:'Every domain element has exactly one image — valid function.'},
+    {t:'f(1) = a, f(2) = a', e:'Both elements map to a — still a valid function (not injective, but valid).'},
+    {t:'f(1) = a, f(1) = b', e:'✓ Correct! Element 1 is assigned two different values (a and b), violating the definition of a function.'},
+    {t:'f(1) = b, f(2) = a', e:'Each element has exactly one image — valid function.'},
+  ], ans:2
+},
+{
+  diff:'easy', q:'The range of a function is always:',
+  opts:[
+    {t:'Equal to the co-domain', e:'Only true when the function is surjective (onto).'},
+    {t:'A subset of the co-domain', e:'✓ Correct! Range ⊆ co-domain always. Equality holds iff f is surjective.'},
+    {t:'Equal to the domain', e:'Domain and range can have completely different sizes and types.'},
+    {t:'A subset of the domain', e:'The range consists of output values, which live in the co-domain, not the domain.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'For a function <span class="math">f: A → B</span>, the notation <span class="math">f(a) = b</span> means:',
+  opts:[
+    {t:'b is mapped to a', e:'f(a) = b means a is the input and b is the output, not the reverse.'},
+    {t:'a is assigned to the image b by f', e:'✓ Correct! f(a) = b means f maps a (from A) to b (in B); b is the image of a.'},
+    {t:'a and b are in the same set', e:'a ∈ A and b ∈ B; they may be in different sets.'},
+    {t:'f is bijective', e:'A single mapping assignment tells us nothing about the overall bijectivity of f.'},
+  ], ans:1
+},
+{
+  diff:'easy', q:'How many elements are in <span class="math">A × B</span> if <span class="math">|A| = 4</span> and <span class="math">|B| = 3</span>?',
+  opts:[
+    {t:'7', e:'7 = 4+3, but Cartesian product size is multiplication: 4 × 3 = 12.'},
+    {t:'12', e:'✓ Correct! |A × B| = |A| × |B| = 4 × 3 = 12.'},
+    {t:'81', e:'81 = 3^4, which is not the Cartesian product formula.'},
+    {t:'64', e:'64 = 4^3, not the Cartesian product.'},
+  ], ans:1
+},
+
+/* ═══════════════════  MEDIUM  ═══════════════════ */
+{
+  diff:'medium',
+  q:'Look at the arrow diagram below. Is this function <b>injective</b>?',
+  diagram:`<svg width="280" height="160" viewBox="0 0 280 160" class="diagram-svg">
+    <ellipse cx="70" cy="80" rx="50" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <ellipse cx="210" cy="80" rx="50" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="70" y="14" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">A</text>
+    <text x="210" y="14" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">B</text>
+    <circle cx="70" cy="45" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="80" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="115" r="4" fill="#a78bfa"/>
+    <text x="52" y="49" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">a</text>
+    <text x="52" y="84" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">b</text>
+    <text x="52" y="119" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">c</text>
+    <circle cx="210" cy="45" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="80" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="115" r="4" fill="#6c8eff"/>
+    <text x="220" y="49" fill="#e8ecf4" font-size="13" font-family="DM Sans">1</text>
+    <text x="220" y="84" fill="#e8ecf4" font-size="13" font-family="DM Sans">2</text>
+    <text x="220" y="119" fill="#e8ecf4" font-size="13" font-family="DM Sans">3</text>
+    <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/></marker></defs>
+    <line x1="75" y1="45" x2="200" y2="45" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ah)"/>
+    <line x1="75" y1="80" x2="200" y2="115" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ah)"/>
+    <line x1="75" y1="115" x2="200" y2="80" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ah)"/>
+  </svg>`,
+  opts:[
+    {t:'Yes, it is injective because each element of A maps to a distinct element of B', e:'✓ Correct! a→1, b→3, c→2. All three outputs are distinct — no two inputs share an output. This is injective (one-to-one).'},
+    {t:'No, it is not injective because two elements of A map to the same element of B', e:'All three domain elements produce different outputs (1, 3, 2 respectively), so injectivity holds.'},
+    {t:'No, it is not injective because element 2 in B is not used', e:'Looking at the diagram, element 2 IS used (c→2). Also, unused co-domain elements affect surjectivity, not injectivity.'},
+    {t:'Cannot be determined without more information', e:'The arrow diagram gives all the information needed. We can clearly see each element maps to a unique output.'},
+  ], ans:0
+},
+{
+  diff:'medium',
+  q:'Look at the diagram. Is this function <b>surjective (onto)</b>?',
+  diagram:`<svg width="280" height="180" viewBox="0 0 280 180" class="diagram-svg">
+    <ellipse cx="70" cy="90" rx="50" ry="75" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <ellipse cx="210" cy="90" rx="50" ry="75" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="70" y="10" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">A</text>
+    <text x="210" y="10" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">B</text>
+    <circle cx="70" cy="55" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="90" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="125" r="4" fill="#a78bfa"/>
+    <text x="52" y="59" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">a</text>
+    <text x="52" y="94" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">b</text>
+    <text x="52" y="129" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">c</text>
+    <circle cx="210" cy="45" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="80" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="115" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="148" r="4" fill="#6c8eff"/>
+    <text x="220" y="49" fill="#e8ecf4" font-size="13" font-family="DM Sans">1</text>
+    <text x="220" y="84" fill="#e8ecf4" font-size="13" font-family="DM Sans">2</text>
+    <text x="220" y="119" fill="#e8ecf4" font-size="13" font-family="DM Sans">3</text>
+    <text x="220" y="152" fill="#e8ecf4" font-size="13" font-family="DM Sans">4</text>
+    <defs><marker id="ah2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/></marker></defs>
+    <line x1="75" y1="55" x2="200" y2="45" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ah2)"/>
+    <line x1="75" y1="90" x2="200" y2="115" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ah2)"/>
+    <line x1="75" y1="125" x2="200" y2="80" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ah2)"/>
+  </svg>`,
+  opts:[
+    {t:'Yes, because every element of A has an image in B', e:'Every domain element having an image only means f is a valid function. Surjective requires every element of B to be an image.'},
+    {t:'No, because element 4 in B have no pre-image in A', e:'✓ Correct! Element 4 is never mapped to by any element of A, so the range ≠ co-domain. Not surjective.'},
+    {t:'Yes, because f is injective', e:'Injective and surjective are independent properties. Being one does not imply the other.'},
+    {t:'No, because a maps to the same place as c', e:'a→1 and c→2, they map to different elements. The issue is that 2 and 4 in B are unreached.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'Is the function <span class="math">f: ℤ → ℤ</span> defined by <span class="math">f(x) = x²</span> injective?',
+  opts:[
+    {t:'Yes, because squaring always gives a positive result', e:'Positive output is not the criterion for injectivity. We need distinct inputs to give distinct outputs.'},
+    {t:'No, because f(2) = f(−2) = 4, yet 2 ≠ −2', e:'✓ Correct! Two different inputs (2 and −2) produce the same output (4), so f is NOT injective.'},
+    {t:'Yes, because f(0) = 0 is unique', e:'A single unique mapping does not make the whole function injective.'},
+    {t:'No, because 0 is in the co-domain but not in the range', e:'This reason concerns surjectivity (0 IS in the range since f(0)=0), and is not the reason injectivity fails.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'Given <span class="math">f(a)=2, f(b)=3, f(c)=1</span> where <span class="math">f: {a,b,c} → {1,2,3}</span>, what is <span class="math">f⁻¹(2)</span>?',
+  opts:[
+    {t:'2', e:'f⁻¹(2) asks which domain element maps TO 2. Since f(a)=2, the answer is a, not 2.'},
+    {t:'a', e:'✓ Correct! f(a) = 2, so f⁻¹(2) = a. The inverse reverses the assignment.'},
+    {t:'b', e:'f(b) = 3, not 2. So f⁻¹(2) ≠ b.'},
+    {t:'c', e:'f(c) = 1, not 2. So f⁻¹(2) ≠ c.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'If <span class="math">f(x) = 2x+3</span> and <span class="math">g(x) = 3x+2</span>, what is <span class="math">(f∘g)(x)</span>?',
+  opts:[
+    {t:'6x + 7', e:'✓ Correct! (f∘g)(x) = f(g(x)) = f(3x+2) = 2(3x+2)+3 = 6x+4+3 = 6x+7.'},
+    {t:'6x + 11', e:'6x+11 = (g∘f)(x) = g(2x+3) = 3(2x+3)+2 = 6x+9+2. That is g∘f, not f∘g.'},
+    {t:'5x + 5', e:'This would come from (f+g)(x), not the composition.'},
+    {t:'6x + 6', e:'Check the arithmetic: 2(3x+2)+3 = 6x+4+3 = 6x+7, not 6x+6.'},
+  ], ans:0
+},
+{
+  diff:'medium', q:'If <span class="math">f(x) = 2x+3</span> and <span class="math">g(x) = 3x+2</span>, what is <span class="math">(g∘f)(x)</span>?',
+  opts:[
+    {t:'6x + 7', e:'6x+7 = (f∘g)(x). This is the other composition.'},
+    {t:'6x + 11', e:'✓ Correct! (g∘f)(x) = g(f(x)) = g(2x+3) = 3(2x+3)+2 = 6x+9+2 = 6x+11.'},
+    {t:'6x + 13', e:'3(2x+3)+2 = 6x+9+2 = 6x+11, not 6x+13. Check multiplication and addition.'},
+    {t:'12x + 9', e:'This does not follow from either composition formula.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'Which of the following diagrams represents a <b>bijection</b>?',
+  diagram:`<svg width="560" height="160" viewBox="0 0 560 160" class="diagram-svg">
+    <!-- Diagram 1: bijection (left) -->
+    <text x="95" y="14" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">(I)</text>
+    <ellipse cx="55" cy="85" rx="40" ry="60" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <ellipse cx="140" cy="85" rx="40" ry="60" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <circle cx="55" cy="58" r="3" fill="#a78bfa"/>
+    <circle cx="55" cy="85" r="3" fill="#a78bfa"/>
+    <circle cx="55" cy="112" r="3" fill="#a78bfa"/>
+    <circle cx="140" cy="58" r="3" fill="#6c8eff"/>
+    <circle cx="140" cy="85" r="3" fill="#6c8eff"/>
+    <circle cx="140" cy="112" r="3" fill="#6c8eff"/>
+    <text x="42" y="62" text-anchor="end" fill="#e8ecf4" font-size="12" font-family="DM Sans">a</text>
+    <text x="42" y="89" text-anchor="end" fill="#e8ecf4" font-size="12" font-family="DM Sans">b</text>
+    <text x="42" y="116" text-anchor="end" fill="#e8ecf4" font-size="12" font-family="DM Sans">c</text>
+    <text x="147" y="62" fill="#e8ecf4" font-size="12" font-family="DM Sans">1</text>
+    <text x="147" y="89" fill="#e8ecf4" font-size="12" font-family="DM Sans">2</text>
+    <text x="147" y="116" fill="#e8ecf4" font-size="12" font-family="DM Sans">3</text>
+    <defs><marker id="ahb" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/></marker></defs>
+    <line x1="58" y1="58" x2="130" y2="58" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahb)"/>
+    <line x1="58" y1="85" x2="130" y2="112" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahb)"/>
+    <line x1="58" y1="112" x2="130" y2="85" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahb)"/>
+    <!-- Diagram 2: not injective (middle) -->
+    <text x="375" y="14" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">(II)</text>
+    <ellipse cx="330" cy="85" rx="40" ry="60" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <ellipse cx="420" cy="85" rx="40" ry="60" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <circle cx="330" cy="58" r="3" fill="#a78bfa"/>
+    <circle cx="330" cy="85" r="3" fill="#a78bfa"/>
+    <circle cx="330" cy="112" r="3" fill="#a78bfa"/>
+    <circle cx="420" cy="58" r="3" fill="#6c8eff"/>
+    <circle cx="420" cy="85" r="3" fill="#6c8eff"/>
+    <circle cx="420" cy="112" r="3" fill="#6c8eff"/>
+    <text x="317" y="62" text-anchor="end" fill="#e8ecf4" font-size="12" font-family="DM Sans">a</text>
+    <text x="317" y="89" text-anchor="end" fill="#e8ecf4" font-size="12" font-family="DM Sans">b</text>
+    <text x="317" y="116" text-anchor="end" fill="#e8ecf4" font-size="12" font-family="DM Sans">c</text>
+    <text x="427" y="62" fill="#e8ecf4" font-size="12" font-family="DM Sans">1</text>
+    <text x="427" y="89" fill="#e8ecf4" font-size="12" font-family="DM Sans">2</text>
+    <text x="427" y="116" fill="#e8ecf4" font-size="12" font-family="DM Sans">3</text>
+    <line x1="333" y1="58" x2="410" y2="85" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahb)"/>
+    <line x1="333" y1="85" x2="410" y2="112" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahb)"/>
+    <line x1="333" y1="112" x2="410" y2="85" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahb)"/>
+  </svg>`,
+  opts:[
+    {t:'Diagram (I)', e:'✓ Correct! In diagram (I): a→1, b→3, c→2. All three co-domain elements are covered (surjective) and all outputs are distinct (injective). Hence it is a bijection.'},
+    {t:'Diagram (II)', e:'In diagram (II), both b and c map to 2 and 3 respectively but element 1 (red) is never reached, and b→2 and c→2 share an output — NOT injective and NOT surjective.'},
+    {t:'Both diagrams', e:'Diagram (II) fails injectivity (b and c both map to the same output). Only (I) is a bijection.'},
+    {t:'Neither diagram', e:'Diagram (I) is a valid bijection: it is both injective and surjective.'},
+  ], ans:0
+},
+{
+  diff:'medium', q:'For <span class="math">f: A → B</span> to be <b>invertible</b>, f must be:',
+  opts:[
+    {t:'Injective only', e:'Only injective functions are not necessarily invertible; they may not cover all of B.'},
+    {t:'Surjective only', e:'Only surjective functions may map multiple domain elements to one output, so the inverse would be ambiguous.'},
+    {t:'A bijection', e:'✓ Correct! Only a bijection guarantees a well-defined inverse that maps each b ∈ B to exactly one a ∈ A.'},
+    {t:'Any function', e:'Non-bijective functions do not have well-defined inverses.'},
+  ], ans:2
+},
+{
+  diff:'medium', q:'Given the diagram, identify the <b>range</b> of f.',
+  diagram:`<svg width="280" height="190" viewBox="0 0 280 190" class="diagram-svg">
+    <ellipse cx="70" cy="95" rx="50" ry="80" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <ellipse cx="210" cy="95" rx="50" ry="80" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="70" y="10" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">A</text>
+    <text x="210" y="10" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">B</text>
+    <circle cx="70" cy="50" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="80" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="110" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="140" r="4" fill="#a78bfa"/>
+    <text x="52" y="54" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">a</text>
+    <text x="52" y="84" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">b</text>
+    <text x="52" y="114" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">c</text>
+    <text x="52" y="144" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">d</text>
+    <text x="52" y="174" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">e</text>
+    <circle cx="70" cy="170" r="4" fill="#a78bfa"/>
+    <circle cx="210" cy="40" r="4" fill="#4ade80"/>
+    <circle cx="210" cy="75" r="4" fill="#4ade80"/>
+    <circle cx="210" cy="110" r="4" fill="#4ade80"/>
+    <circle cx="210" cy="145" r="4" fill="#4ade80"/>
+    <circle cx="210" cy="173" r="4" fill="#4ade80"/>
+    <text x="220" y="44" fill="#4ade80" font-size="13" font-family="DM Sans">1</text>
+    <text x="220" y="79" fill="#4ade80" font-size="13" font-family="DM Sans">2</text>
+    <text x="220" y="114" fill="#4ade80" font-size="13" font-family="DM Sans">3</text>
+    <text x="220" y="149" fill="#4ade80" font-size="13" font-family="DM Sans">4</text>
+    <text x="220" y="177" fill="#4ade80" font-size="13" font-family="DM Sans">5</text>
+    <defs><marker id="ahc" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/></marker></defs>
+    <line x1="75" y1="50" x2="200" y2="40" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahc)"/>
+    <line x1="75" y1="80" x2="200" y2="110" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahc)"/>
+    <line x1="75" y1="110" x2="200" y2="145" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahc)"/>
+    <line x1="75" y1="140" x2="200" y2="40" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahc)"/>
+    <line x1="75" y1="170" x2="200" y2="110" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahc)"/>
+  </svg>`,
+  opts:[
+    {t:'{1,2,3,4,5}', e:'2 and 5 (red) have no arrows pointing to them — they are in the co-domain but not in the range.'},
+    {t:'{1,3,4}', e:'✓ Correct! a→1, b→3, c→4, d→1, e→3. The set of distinct images is {1, 3, 4}.'},
+    {t:'{a,b,c,d,e}', e:'The range consists of output values (in B), not the domain elements.'},
+    {t:'{1,2,3,4}', e:'2 is never mapped to; the range does not include 2.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'For the composition <span class="math">(f∘g)</span> to be defined, which condition must hold?',
+  opts:[
+    {t:'The domain of f must equal the domain of g', e:'f and g can have completely different domains; what matters is that g\'s output set aligns with f\'s input set.'},
+    {t:'The range of g must be a subset of the domain of f', e:'✓ Correct! (f∘g)(a) = f(g(a)) requires g(a) to be in the domain of f, so range(g) ⊆ domain(f).'},
+    {t:'f and g must both be bijections', e:'Composition is defined regardless of whether f and g are bijections.'},
+    {t:'The co-domain of f must equal the domain of g', e:'It is the range of g (outputs of g) that must fall inside the domain of f, not f\'s co-domain.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'Is the function defined by the diagram below a valid function from A to B?',
+  diagram:`<svg width="280" height="170" viewBox="0 0 280 170" class="diagram-svg">
+    <ellipse cx="70" cy="85" rx="50" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <ellipse cx="210" cy="85" rx="50" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="70" y="14" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">A</text>
+    <text x="210" y="14" text-anchor="middle" fill="#8892a4" font-size="13" font-family="DM Sans">B</text>
+    <circle cx="70" cy="55" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="85" r="4" fill="#a78bfa"/>
+    <circle cx="70" cy="115" r="4" fill="#a78bfa"/>
+    <text x="52" y="59" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">a</text>
+    <text x="52" y="89" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">b</text>
+    <text x="52" y="119" text-anchor="end" fill="#e8ecf4" font-size="13" font-family="DM Sans">c</text>
+    <circle cx="210" cy="55" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="85" r="4" fill="#6c8eff"/>
+    <circle cx="210" cy="115" r="4" fill="#6c8eff"/>
+    <text x="220" y="59" fill="#e8ecf4" font-size="13" font-family="DM Sans">1</text>
+    <text x="220" y="89" fill="#e8ecf4" font-size="13" font-family="DM Sans">2</text>
+    <text x="220" y="119" fill="#e8ecf4" font-size="13" font-family="DM Sans">3</text>
+    <defs><marker id="ahd" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/></marker></defs>
+    <line x1="75" y1="55" x2="200" y2="55" stroke="#6c8eff" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ahd)"/>
+    <line x1="75" y1="55" x2="200" y2="115" stroke="#6c8eff" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ahd)"/>
+    <line x1="75" y1="85" x2="200" y2="85" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahd)"/>
+    <line x1="75" y1="115" x2="200" y2="55" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#ahd)"/>
+  </svg>`,
+  opts:[
+    {t:'Yes, it is a valid function', e:'Element a (highlighted red) maps to TWO different outputs (1 and 3), which violates the requirement that each input maps to exactly one output.'},
+    {t:'No, because element a maps to two elements (1 and 3)', e:'✓ Correct! A function must assign exactly one output per input. a has two arrows, so this is NOT a function from A to B.'},
+    {t:'No, because not all elements of B are covered', e:'This would concern surjectivity, but the primary problem here is that a maps to two elements — it fails the basic function definition.'},
+    {t:'No, because b and c share the same output area', e:'b→2 and c→1 are distinct outputs. The real problem is a having two outputs.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'Given <span class="math">g(a)=b, g(b)=c, g(c)=a</span> from {a,b,c} to {a,b,c}, and <span class="math">f(a)=3, f(b)=2, f(c)=1</span> from {a,b,c} to {1,2,3}, find <span class="math">(f∘g)(b)</span>.',
+  opts:[
+    {t:'1', e:'✓ Correct! (f∘g)(b) = f(g(b)) = f(c) = 1.'},
+    {t:'2', e:'f(g(b)) = f(c) = 1, not 2.'},
+    {t:'3', e:'f(g(b)) = f(c) = 1, not 3. (f(a)=3, not f(c)).'},
+    {t:'b', e:'The output must be in {1,2,3} since f: {a,b,c}→{1,2,3}.'},
+  ], ans:0
+},
+{
+  diff:'medium', q:'Which of the following functions <span class="math">f: ℝ → ℝ</span> is <b>surjective</b>?',
+  opts:[
+    {t:'f(x) = x²', e:'x² is never negative, so negative reals have no pre-image. Not surjective onto ℝ.'},
+    {t:'f(x) = eˣ', e:'eˣ > 0 for all x, so the range is only (0,∞). Negative reals and 0 are not in the range. Not surjective onto ℝ.'},
+    {t:'f(x) = x³', e:'✓ Correct! x³ is strictly increasing and takes every real value. For any y ∈ ℝ, x = ∛y satisfies f(x) = y. Surjective onto ℝ.'},
+    {t:'f(x) = |x|', e:'|x| ≥ 0 for all x, so negative reals have no pre-image. Not surjective onto ℝ.'},
+  ], ans:2
+},
+{
+  diff:'medium', q:'If <span class="math">f: A → B</span> is a bijection, which of the following is true?',
+  opts:[
+    {t:'f⁻¹ maps B to A and is also a bijection', e:'✓ Correct! The inverse of a bijection is itself a bijection — it is both injective and surjective from B to A.'},
+    {t:'f⁻¹ maps A to B', e:'The inverse function goes in the opposite direction: f⁻¹: B → A.'},
+    {t:'f⁻¹ is surjective but not injective', e:'The inverse of a bijection is always itself a bijection — both injective and surjective.'},
+    {t:'f⁻¹ may not exist', e:'Every bijection has a well-defined inverse. If f were not a bijection, the inverse might not exist.'},
+  ], ans:0
+},
+{
+  diff:'medium', q:'Let <span class="math">A = {1,2,3}</span>. Which of the following is <span class="math">P(A)</span> (power set)?',
+  opts:[
+    {t:'{∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}}', e:'✓ Correct! The power set contains all 2³ = 8 subsets of A, including the empty set and A itself.'},
+    {t:'{1, 2, 3}', e:'That is just A itself, not its power set.'},
+    {t:'{∅, {1}, {2}, {3}}', e:'This only includes subsets of size 0 and 1. The power set also includes larger subsets.'},
+    {t:'{ {1,2}, {1,3}, {2,3}, {1,2,3} }', e:'This is missing ∅, {1}, {2}, and {3}. The power set includes ALL subsets.'},
+  ], ans:0
+},
+{
+  diff:'medium', q:'If <span class="math">f: A → B</span> and <span class="math">g: B → C</span> are both bijections, is <span class="math">g∘f</span> a bijection?',
+  opts:[
+    {t:'No, compositions of bijections are not bijections', e:'This is false. The composition of two bijections is always a bijection.'},
+    {t:'Only if A = C', e:'The sets need not be equal. The composition g∘f: A→C is a bijection regardless.'},
+    {t:'Yes, g∘f: A → C is a bijection', e:'✓ Correct! Composition preserves injectivity and surjectivity. If f and g are both bijections, g∘f is also a bijection.'},
+    {t:'Only if A, B, C all have the same cardinality', e:'While bijections between finite sets imply equal cardinalities, the property holds in general.'},
+  ], ans:2
+},
+{
+  diff:'medium', q:'A function <span class="math">f: A → B</span> where <span class="math">|A| = 5</span> and <span class="math">|B| = 3</span> can possibly be:',
+  opts:[
+    {t:'Injective', e:'Injective requires |A| ≤ |B| for finite sets (pigeon-hole). With |A|=5 > |B|=3, injectivity is impossible.'},
+    {t:'Bijective', e:'Bijection requires |A| = |B|. Since 5 ≠ 3, no bijection exists here.'},
+    {t:'Surjective', e:'✓ Correct! Surjective requires |A| ≥ |B|. Since 5 ≥ 3, f can indeed be surjective (every element of B gets at least one pre-image).'},
+    {t:'None of the above', e:'Surjective is possible here, so this option is incorrect.'},
+  ], ans:2
+},
+{
+  diff:'medium', q:'If <span class="math">f: A → B</span> is injective and <span class="math">|A| = |B|</span> (finite sets), then f is:',
+  opts:[
+    {t:'Not surjective', e:'For finite sets of equal size, an injective function must be surjective (every element of B must be hit exactly once).'},
+    {t:'A bijection', e:'✓ Correct! For finite sets with |A|=|B|, injective ⟺ surjective ⟺ bijective. An injection between two finite sets of equal size is automatically a bijection.'},
+    {t:'Only injective, nothing more', e:'On finite sets of equal size, injectivity implies surjectivity, so the function is necessarily a bijection.'},
+    {t:'Cannot be determined', e:'For finite sets, equal cardinality + injectivity ⟹ bijection. This is deterministic.'},
+  ], ans:1
+},
+{
+  diff:'medium', q:'What is <span class="math">A × B</span> if <span class="math">A = {x, y}</span> and <span class="math">B = {1, 2}</span>?',
+  opts:[
+    {t:'{x, y, 1, 2}', e:'That is the union A ∪ B, not the Cartesian product. The product consists of ordered pairs.'},
+    {t:'{(x,1),(x,2),(y,1),(y,2)}', e:'✓ Correct! A × B = {(a,b) | a ∈ A, b ∈ B} = {(x,1),(x,2),(y,1),(y,2)}.'},
+    {t:'{(1,x),(2,x),(1,y),(2,y)}', e:'That is B × A, not A × B. Order matters in Cartesian products.'},
+    {t:'{(x,y),(1,2)}', e:'This pairs elements of A together and elements of B together, which is not a Cartesian product.'},
+  ], ans:1
+},
+
+/* ═══════════════════  HARD  ═══════════════════ */
+{
+  diff:'hard', q:'How many <b>distinct functions</b> exist from a set A with <span class="math">|A| = 3</span> to a set B with <span class="math">|B| = 4</span>?',
+  opts:[
+    {t:'12', e:'12 = 3×4. The count of functions is |B|^|A|, using the multiplication principle for each independent choice.'},
+    {t:'64', e:'✓ Correct! Each of the 3 domain elements can independently map to any of 4 co-domain elements: 4³ = 64 functions total.'},
+    {t:'24', e:'24 = 4! = P(4,4) counts bijections or permutations of 4, not functions from a 3-element domain.'},
+    {t:'81', e:'81 = 3^4, but the exponent should be |A| (domain size) and the base |B| (co-domain size): 4^3 = 64.'},
+  ], ans:1
+},
+{
+  diff:'hard', q:'How many <b>injective functions</b> are there from a set A with <span class="math">|A| = 3</span> to a set B with <span class="math">|B| = 5</span>?',
+  opts:[
+    {t:'15', e:'15 = 5×3 is just a product. Injections are counted by falling factorials: 5 × 4 × 3 = 60.'},
+    {t:'60', e:'✓ Correct! For injective functions, each element of A must go to a different element of B. That is P(5,3) = 5×4×3 = 60 (the first domain element has 5 choices, the second has 4, the third has 3).'},
+    {t:'125', e:'125 = 5^3 counts all functions (not just injective) from A to B.'},
+    {t:'120', e:'120 = 5! counts bijections on a 5-element set, not injections from a 3-element domain.'},
+  ], ans:1
+},
+{
+  diff:'hard', q:'Is <span class="math">f: ℝ → ℝ</span> defined by <span class="math">f(x) = x³ − x</span> injective?',
+  opts:[
+    {t:'Yes, because f is a polynomial', e:'Not all polynomials are injective. We need to check whether distinct inputs always give distinct outputs.'},
+    {t:'No, because f(0) = 0 = f(1) − f(1)', e:'This reasoning is incorrect. f(0) = 0 and f(1) = 1-1 = 0. Let\'s verify: f(−1) = −1+1 = 0 = f(0) = f(1), so yes not injective, but the reason given here is garbled.'},
+    {t:'No, because f(0) = 0 = f(1) = 0, yet 0 ≠ 1', e:'✓ Correct! f(0) = 0³−0 = 0 and f(1) = 1−1 = 0, but 0 ≠ 1. Different inputs give the same output, so f is NOT injective.'},
+    {t:'Yes, because it is continuous', e:'Continuity does not imply injectivity. A continuous function can still be non-monotone and map different inputs to the same output.'},
+  ], ans:2
+},
+{
+  diff:'hard', q:'The function <span class="math">f: ℤ → ℤ</span> defined by <span class="math">f(n) = n + 1</span> is:',
+  opts:[
+    {t:'Injective but not surjective', e:'f(n)=n+1 is injective (a+1=b+1 ⟹ a=b) AND surjective (for any m ∈ ℤ, f(m-1)=m). So it is bijective.'},
+    {t:'Surjective but not injective', e:'f is actually both. Injective: a+1=b+1 ⟹ a=b. Surjective: any integer m = f(m-1).'},
+    {t:'A bijection', e:'✓ Correct! f(n)=n+1 is injective (distinct n give distinct n+1) and surjective (every integer m is hit by m−1). It is a bijection on ℤ.'},
+    {t:'Neither injective nor surjective', e:'f(n)=n+1 is a bijection. Both properties hold.'},
+  ], ans:2
+},
+{
+  diff:'hard', q:'Given sets <span class="math">|A| = |B| = n</span>, how many <b>bijections</b> exist from A to B?',
+  opts:[
+    {t:'n²', e:'n² counts something else. Bijections on n-element sets are permutations counted by n!.'},
+    {t:'2ⁿ', e:'2^n counts subsets of an n-element set (power set size), not bijections.'},
+    {t:'n!', e:'✓ Correct! Bijections from A to B are in one-to-one correspondence with permutations of n elements: n! = n × (n−1) × … × 1.'},
+    {t:'nⁿ', e:'n^n counts all functions from A to B, not just bijections.'},
+  ], ans:2
+},
+{
+  diff:'hard', q:'If <span class="math">f: A → B</span> is a bijection with <span class="math">|A| = n</span>, how many elements does <span class="math">f⁻¹</span>s domain have?',
+  opts:[
+    {t:'n', e:'✓ Correct! f⁻¹: B → A. Since f is a bijection, |B| = |A| = n, so f⁻¹\'s domain is B which has n elements.'},
+    {t:'n²', e:'The inverse function\'s domain is B, which has the same size as A (= n) for a bijection.'},
+    {t:'2n', e:'The domain of f⁻¹ is B. Since f is bijective, |B| = |A| = n.'},
+    {t:'Cannot be determined', e:'Since f is a bijection between finite sets, |A|=|B|=n is guaranteed, so f⁻¹\'s domain has exactly n elements.'},
+  ], ans:0
+},
+{
+  diff:'hard', q:'Let <span class="math">f: ℝ → ℝ</span>, <span class="math">f(x) = 2x − 1</span>. Which of the following is <span class="math">f⁻¹(x)</span>?',
+  opts:[
+    {t:'f⁻¹(x) = x/2 + 1', e:'Check: if y = 2x−1, then y+1 = 2x, so x = (y+1)/2. The answer should be (x+1)/2, not x/2+1 (those are equal, actually). Let\'s check: x/2 + 1 ≠ (x+1)/2 = x/2 + 1/2. They differ.'},
+    {t:'f⁻¹(x) = (x+1)/2', e:'✓ Correct! Let y = 2x−1. Solving for x: y+1=2x, x=(y+1)/2. So f⁻¹(x) = (x+1)/2.'},
+    {t:'f⁻¹(x) = 2x + 1', e:'Verify: f(f⁻¹(x)) = 2(2x+1)−1 = 4x+1 ≠ x. This is not the inverse.'},
+    {t:'f⁻¹(x) = 1/(2x−1)', e:'This is the reciprocal, not the inverse function.'},
+  ], ans:1
+},
+{
+  diff:'hard', q:'For a finite set A with <span class="math">n</span> elements, the number of functions from A to A is <span class="math">nⁿ</span>. The number of <b>bijections</b> from A to A is:',
+  opts:[
+    {t:'nⁿ − n', e:'Subtracting n does not give the count of bijections (permutations).'},
+    {t:'n!', e:'✓ Correct! Bijections from A to A are permutations of A. A permutation of n elements can be chosen in n! ways.'},
+    {t:'2ⁿ', e:'2^n counts subsets (power set size), not bijections/permutations.'},
+    {t:'n² − n', e:'This has no combinatorial meaning for counting bijections.'},
+  ], ans:1
+},
+
+,
+/* ═══════════════ 5 NEW DIAGRAM QUESTIONS ═══════════════ */
+{
+  diff:'hard',
+  q:'The diagram shows two functions <span class="math">g: A→B</span> and <span class="math">f: B→C</span>. What is <span class="math">(f∘g)(1)</span>?',
+  diagram:`<svg width="420" height="160" viewBox="0 0 420 160" class="diagram-svg">
+    <defs>
+      <marker id="n1ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/>
+      </marker>
+    </defs>
+    <!-- Set A -->
+    <ellipse cx="55" cy="80" rx="42" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="55" y="11" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">A</text>
+    <circle cx="55" cy="45" r="4" fill="#a78bfa"/><text x="40" y="49" fill="#e8ecf4" font-size="13" font-family="DM Sans">1</text>
+    <circle cx="55" cy="80" r="4" fill="#a78bfa"/><text x="40" y="84" fill="#e8ecf4" font-size="13" font-family="DM Sans">2</text>
+    <circle cx="55" cy="115" r="4" fill="#a78bfa"/><text x="40" y="119" fill="#e8ecf4" font-size="13" font-family="DM Sans">3</text>
+    <!-- Set B -->
+    <ellipse cx="195" cy="80" rx="42" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="195" y="11" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">B</text>
+    <circle cx="195" cy="45" r="4" fill="#6c8eff"/><text x="203" y="49" fill="#e8ecf4" font-size="13" font-family="DM Sans">p</text>
+    <circle cx="195" cy="80" r="4" fill="#6c8eff"/><text x="203" y="84" fill="#e8ecf4" font-size="13" font-family="DM Sans">q</text>
+    <circle cx="195" cy="115" r="4" fill="#6c8eff"/><text x="203" y="119" fill="#e8ecf4" font-size="13" font-family="DM Sans">r</text>
+    <!-- g arrows: g(1)=q, g(2)=r, g(3)=p -->
+    <line x1="60" y1="45" x2="184" y2="78" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n1ah)"/>
+    <line x1="60" y1="80" x2="184" y2="113" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n1ah)"/>
+    <line x1="60" y1="115" x2="184" y2="47" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n1ah)"/>
+    <text x="125" y="13" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">g</text>
+    <!-- Set C -->
+    <ellipse cx="365" cy="80" rx="42" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="365" y="11" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">C</text>
+    <circle cx="365" cy="45" r="4" fill="#4ade80"/><text x="373" y="49" fill="#e8ecf4" font-size="13" font-family="DM Sans">x</text>
+    <circle cx="365" cy="80" r="4" fill="#4ade80"/><text x="373" y="84" fill="#e8ecf4" font-size="13" font-family="DM Sans">y</text>
+    <circle cx="365" cy="115" r="4" fill="#4ade80"/><text x="373" y="119" fill="#e8ecf4" font-size="13" font-family="DM Sans">z</text>
+    <!-- f arrows: f(p)=z, f(q)=x, f(r)=y -->
+    <line x1="200" y1="45" x2="354" y2="113" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n1ah)"/>
+    <line x1="200" y1="80" x2="354" y2="47" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n1ah)"/>
+    <line x1="200" y1="115" x2="354" y2="78" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n1ah)"/>
+    <text x="295" y="13" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">f</text>
+  </svg>`,
+  opts:[
+    {t:'z', e:'z = f(p). But g(1) = q (the arrow from 1 points to q), so f(g(1)) = f(q) = x, not z.'},
+    {t:'q', e:'q = g(1) — that is only the first step of the composition. We still need to apply f. f(q) = x.'},
+    {t:'y', e:'y = f(r). We would get y only if g(1) = r, but the diagram shows g(1) = q.'},
+    {t:'x', e:'✓ Correct! Step 1: g(1) = q (follow the arrow from 1 in A to B). Step 2: f(q) = x (follow the arrow from q in B to C). So (f∘g)(1) = x.'},
+  ], ans:3
+},
+{
+  diff:'hard',
+  q:'Study the four arrow diagrams. Which function is <b>surjective but NOT injective</b>?',
+  diagram:`<svg width="560" height="200" viewBox="0 0 560 200" class="diagram-svg">
+    <defs>
+      <marker id="n3ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/>
+      </marker>
+    </defs>
+    <!-- (I): injective NOT surjective -->
+    <text x="72" y="12" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">(I)</text>
+    <ellipse cx="40" cy="105" rx="32" ry="55" fill="none" stroke="#6c8eff" stroke-width="1.3"/>
+    <ellipse cx="105" cy="105" rx="32" ry="55" fill="none" stroke="#6c8eff" stroke-width="1.3"/>
+    <circle cx="40" cy="75"  r="3" fill="#a78bfa"/>
+    <circle cx="40" cy="105" r="3" fill="#a78bfa"/>
+    <circle cx="105" cy="75"  r="3" fill="#4ade80"/>
+    <circle cx="105" cy="105" r="3" fill="#4ade80"/>
+    <circle cx="105" cy="135" r="3" fill="#4ade80"/>
+    <line x1="43" y1="75"  x2="96" y2="75"  stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <line x1="43" y1="105" x2="96" y2="105" stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <text x="72" y="192" text-anchor="middle" fill="#f87171" font-size="10" font-family="DM Sans"></text>
+
+    <!-- (II): bijection -->
+    <text x="212" y="12" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">(II)</text>
+    <ellipse cx="180" cy="105" rx="32" ry="55" fill="none" stroke="#6c8eff" stroke-width="1.3"/>
+    <ellipse cx="245" cy="105" rx="32" ry="55" fill="none" stroke="#6c8eff" stroke-width="1.3"/>
+    <circle cx="180" cy="75"  r="3" fill="#a78bfa"/>
+    <circle cx="180" cy="105" r="3" fill="#a78bfa"/>
+    <circle cx="180" cy="135" r="3" fill="#a78bfa"/>
+    <circle cx="245" cy="75"  r="3" fill="#4ade80"/>
+    <circle cx="245" cy="105" r="3" fill="#4ade80"/>
+    <circle cx="245" cy="135" r="3" fill="#4ade80"/>
+    <line x1="183" y1="75"  x2="236" y2="75"  stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <line x1="183" y1="105" x2="236" y2="135" stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <line x1="183" y1="135" x2="236" y2="105" stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <text x="212" y="192" text-anchor="middle" fill="#f87171" font-size="10" font-family="DM Sans"></text>
+
+    <!-- (III): surjective NOT injective ← CORRECT -->
+    <text x="352" y="12" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">(III)</text>
+    <ellipse cx="318" cy="105" rx="32" ry="65" fill="none" stroke="#6c8eff" stroke-width="2"/>
+    <ellipse cx="385" cy="105" rx="32" ry="55" fill="none" stroke="#6c8eff" stroke-width="2"/>
+    <circle cx="318" cy="70"  r="3" fill="#a78bfa"/>
+    <circle cx="318" cy="98"  r="3" fill="#a78bfa"/>
+    <circle cx="318" cy="126" r="3" fill="#a78bfa"/>
+    <circle cx="318" cy="150" r="3" fill="#a78bfa"/>
+    <circle cx="385" cy="75"  r="3" fill="#4ade80"/>
+    <circle cx="385" cy="105" r="3" fill="#4ade80"/>
+    <circle cx="385" cy="135" r="3" fill="#4ade80"/>
+    <line x1="321" y1="70"  x2="376" y2="75"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n3ah)"/>
+    <line x1="321" y1="98"  x2="376" y2="75"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n3ah)"/>
+    <line x1="321" y1="126" x2="376" y2="105" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n3ah)"/>
+    <line x1="321" y1="150" x2="376" y2="135" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n3ah)"/>
+    <text x="352" y="192" text-anchor="middle" fill="#4ade80" font-size="10" font-family="DM Sans"></text>
+
+    <!-- (IV): neither -->
+    <text x="492" y="12" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">(IV)</text>
+    <ellipse cx="458" cy="105" rx="32" ry="55" fill="none" stroke="#6c8eff" stroke-width="1.3"/>
+    <ellipse cx="523" cy="105" rx="32" ry="65" fill="none" stroke="#6c8eff" stroke-width="1.3"/>
+    <circle cx="458" cy="75"  r="3" fill="#a78bfa"/>
+    <circle cx="458" cy="105" r="3" fill="#a78bfa"/>
+    <circle cx="458" cy="135" r="3" fill="#a78bfa"/>
+    <circle cx="523" cy="65"  r="3" fill="#4ade80"/>
+    <circle cx="523" cy="90"  r="3" fill="#4ade80"/>
+    <circle cx="523" cy="115" r="3" fill="#4ade80"/>
+    <circle cx="523" cy="140" r="3" fill="#4ade80"/>
+    <circle cx="523" cy="162" r="3" fill="#4ade80"/>
+    <line x1="461" y1="75"  x2="514" y2="90"  stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <line x1="461" y1="105" x2="514" y2="90"  stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <line x1="461" y1="135" x2="514" y2="115" stroke="#6c8eff" stroke-width="1.3" marker-end="url(#n3ah)"/>
+    <text x="492" y="192" text-anchor="middle" fill="#f87171" font-size="10" font-family="DM Sans"></text>
+  </svg>`,
+  opts:[
+    {t:'Diagram (I)', e:'Diagram (I) is injective (distinct inputs → distinct outputs) but NOT surjective (one B element has no pre-image, shown in red). This is the opposite of what the question asks.'},
+    {t:'Diagram (II)', e:'Diagram (II) is a bijection — it is BOTH injective and surjective. The question asks for surjective but NOT injective.'},
+    {t:'Diagram (III)', e:'✓ Correct! In (III), four A elements map to only three B elements, so two inputs share outputs (NOT injective). But every B element is covered (surjective). This is exactly surjective but not injective.'},
+    {t:'Diagram (IV)', e:'Diagram (IV) is neither injective (two A elements map to the same B element) nor surjective (three B elements are unreached, shown in red).'},
+  ], ans:2
+},
+{
+  diff:'hard',
+  q:'Given the bijection <span class="math">f</span> shown in the diagram, what is <span class="math">f⁻¹(3)</span>?',
+  diagram:`<svg width="300" height="180" viewBox="0 0 300 180" class="diagram-svg">
+    <defs>
+      <marker id="n4ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/>
+      </marker>
+      <marker id="n4inv" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/>
+      </marker>
+    </defs>
+    <ellipse cx="70" cy="90" rx="52" ry="75" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="70" y="11" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">A</text>
+    <circle cx="70" cy="50" r="4" fill="#a78bfa"/><text x="54" y="54" fill="#e8ecf4" font-size="13" font-family="DM Sans">a</text>
+    <circle cx="70" cy="90" r="4" fill="#a78bfa"/><text x="54" y="94" fill="#e8ecf4" font-size="13" font-family="DM Sans">b</text>
+    <circle cx="70" cy="130" r="4" fill="#a78bfa"/><text x="54" y="134" fill="#e8ecf4" font-size="13" font-family="DM Sans">c</text>
+    <ellipse cx="230" cy="90" rx="52" ry="75" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="230" y="11" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">B</text>
+    <circle cx="230" cy="50" r="4" fill="#4ade80"/><text x="238" y="54" fill="#e8ecf4" font-size="13" font-family="DM Sans">1</text>
+    <circle cx="230" cy="90" r="4" fill="#4ade80"/><text x="238" y="94" fill="#e8ecf4" font-size="13" font-family="DM Sans">2</text>
+    <circle cx="230" cy="130" r="4" fill="#4ade80"/><text x="238" y="134" fill="#e8ecf4" font-size="13" font-family="DM Sans">3</text>
+    <!-- f arrows: f(a)=3, f(b)=1, f(c)=2 -->
+    <line x1="75" y1="50"  x2="218" y2="128" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n4ah)"/>
+    <line x1="75" y1="90"  x2="218" y2="52"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n4ah)"/>
+    <line x1="75" y1="130" x2="218" y2="90"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n4ah)"/>
+    <!-- f label -->
+    <text x="150" y="14" text-anchor="middle" fill="#6c8eff" font-size="11" font-family="DM Sans">f</text>
+    <!-- highlight the target: 3 in B -->
+    <circle cx="230" cy="130" r="10" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <text x="255" y="170" fill="#fbbf24" font-size="10" font-family="DM Sans">← find pre-image</text>
+  </svg>`,
+  opts:[
+    {t:'a', e:'✓ Correct! f(a) = 3. So f⁻¹(3) = a. The inverse reverses the direction.'},
+    {t:'b', e:'f(b) = 1, not 3. So f⁻¹(1) = b, not f⁻¹(3).'},
+    {t:'c', e:'f(c) = 2, not 3. So f⁻¹(2) = c, not f⁻¹(3).'},
+    {t:'3', e:'3 is an element of the co-domain B. f⁻¹(3) asks which element of A maps TO 3 — that is a, since f(a)=3.'},
+  ], ans:0
+},
+{
+  diff:'hard',
+  q:'The diagram shows <span class="math">g: A→B</span> and <span class="math">f: B→C</span>. Which list correctly gives all three values of <span class="math">f∘g</span> over <span class="math">{a,b,c}</span>?',
+  diagram:`<svg width="430" height="170" viewBox="0 0 430 170" class="diagram-svg">
+    <defs>
+      <marker id="n5ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#6c8eff"/>
+      </marker>
+    </defs>
+    <!-- Set A -->
+    <ellipse cx="55" cy="85" rx="44" ry="68" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="55" y="12" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">A</text>
+    <circle cx="55" cy="50"  r="4" fill="#a78bfa"/><text x="39" y="54"  fill="#e8ecf4" font-size="13" font-family="DM Sans">a</text>
+    <circle cx="55" cy="85"  r="4" fill="#a78bfa"/><text x="39" y="89"  fill="#e8ecf4" font-size="13" font-family="DM Sans">b</text>
+    <circle cx="55" cy="120" r="4" fill="#a78bfa"/><text x="39" y="124" fill="#e8ecf4" font-size="13" font-family="DM Sans">c</text>
+    <!-- Set B -->
+    <ellipse cx="205" cy="85" rx="44" ry="68" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="205" y="12" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">B</text>
+    <circle cx="205" cy="50"  r="4" fill="#6c8eff"/><text x="213" y="54"  fill="#e8ecf4" font-size="13" font-family="DM Sans">x</text>
+    <circle cx="205" cy="85"  r="4" fill="#6c8eff"/><text x="213" y="89"  fill="#e8ecf4" font-size="13" font-family="DM Sans">y</text>
+    <circle cx="205" cy="120" r="4" fill="#6c8eff"/><text x="213" y="124" fill="#e8ecf4" font-size="13" font-family="DM Sans">z</text>
+    <!-- g: g(a)=z, g(b)=x, g(c)=y -->
+    <line x1="60" y1="50"  x2="194" y2="118" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n5ah)"/>
+    <line x1="60" y1="85"  x2="194" y2="52"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n5ah)"/>
+    <line x1="60" y1="120" x2="194" y2="85"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n5ah)"/>
+    <text x="130" y="12" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">g</text>
+    <!-- Set C -->
+    <ellipse cx="375" cy="85" rx="44" ry="68" fill="none" stroke="#6c8eff" stroke-width="1.5"/>
+    <text x="375" y="12" text-anchor="middle" fill="#8892a4" font-size="12" font-family="DM Sans">C</text>
+    <circle cx="375" cy="50"  r="4" fill="#4ade80"/><text x="383" y="54"  fill="#e8ecf4" font-size="13" font-family="DM Sans">α</text>
+    <circle cx="375" cy="85"  r="4" fill="#4ade80"/><text x="383" y="89"  fill="#e8ecf4" font-size="13" font-family="DM Sans">β</text>
+    <circle cx="375" cy="120" r="4" fill="#4ade80"/><text x="383" y="124" fill="#e8ecf4" font-size="13" font-family="DM Sans">γ</text>
+    <!-- f: f(x)=β, f(y)=γ, f(z)=α -->
+    <line x1="210" y1="50"  x2="364" y2="85"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n5ah)"/>
+    <line x1="210" y1="85"  x2="364" y2="120" stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n5ah)"/>
+    <line x1="210" y1="120" x2="364" y2="52"  stroke="#6c8eff" stroke-width="1.5" marker-end="url(#n5ah)"/>
+    <text x="300" y="12" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="DM Sans">f</text>
+  </svg>`,
+  opts:[
+    {t:'(f∘g)(a)=β, (f∘g)(b)=β, (f∘g)(c)=γ', e:'Trace carefully: g(a)=z→f(z)=α; g(b)=x→f(x)=β; g(c)=y→f(y)=γ. The value for a is α, not β, and b gives β, so this list is wrong.'},
+    {t:'(f∘g)(a)=z, (f∘g)(b)=x, (f∘g)(c)=y', e:'z, x, y are the outputs of g only (the first step). To get f∘g you must also apply f to those intermediate values.'},
+    {t:'(f∘g)(a)=γ, (f∘g)(b)=α, (f∘g)(c)=β', e:'Close but the order is wrong. Check: g(a)=z, f(z)=α (not γ). The correct mapping for a is α.'},
+    {t:'(f∘g)(a)=α, (f∘g)(b)=β, (f∘g)(c)=γ', e:'✓ Correct! Trace each: a→g(a)=z→f(z)=α; b→g(b)=x→f(x)=β; c→g(c)=y→f(y)=γ. The composition maps a→α, b→β, c→γ.'},
+  ], ans:3
+}
+
+]; // end QUESTIONS
+
+// ── Render & Logic ──────────────────────────────
+let answered = 0, correct = 0;
+const letters = ['A','B','C','D'];
+
+function updateProgress(){
+  const pct = (answered/50)*100;
+  document.getElementById('pFill').style.width = pct+'%';
+  document.getElementById('pLabel').textContent = answered+' / 50';
+  document.getElementById('scoreBadge').textContent = 'Score: '+correct;
+  if(answered===60) showFinal();
+}
+
+function showFinal(){
+  const pct = Math.round((correct/50)*100);
+  let grade='';
+  if(pct>=90) grade='Excellent! 🎉';
+  else if(pct>=75) grade='Good work! 👍';
+  else if(pct>=60) grade='Passing — keep studying 📖';
+  else grade='Needs improvement — review the lecture 📚';
+  document.getElementById('finalScore').textContent = correct+'/50';
+  document.getElementById('finalGrade').textContent = grade;
+  document.getElementById('bCorrect').textContent = correct;
+  document.getElementById('bWrong').textContent = (60-correct);
+  document.getElementById('bPct').textContent = pct+'%';
+  document.getElementById('final').style.display='block';
+  document.getElementById('final').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function renderAll(){
+  const main = document.getElementById('quizMain');
+  let sections = {easy:[], medium:[], hard:[]};
+  QUESTIONS.forEach((q,i)=> sections[q.diff].push({q,i}));
+
+  const order = ['easy','medium','hard'];
+  const labels = {easy:'Easy',medium:'Medium',hard:'Hard'};
+
+  order.forEach(diff=>{
+    const header = document.createElement('div');
+    header.className='section-header';
+    header.innerHTML=`<span class="section-label ${diff}">${labels[diff]}</span><div class="section-line"></div>`;
+    main.appendChild(header);
+
+    sections[diff].forEach(({q,i})=>{
+      const card = document.createElement('div');
+      card.className='qcard';
+      card.id='qcard-'+i;
+      card.style.animationDelay=(i*0.015)+'s';
+
+      let diagHtml = q.diagram ? `<div class="diagram-wrap">${q.diagram}</div>` : '';
+
+      let optsHtml = q.opts.map((o,oi)=>`
+        <button class="opt" data-q="${i}" data-o="${oi}" onclick="answer(${i},${oi})">
+          <span class="opt-letter">${letters[oi]}</span>
+          <span class="opt-body">
+            <span class="opt-text">${o.t}</span>
+            <span class="opt-explain">${o.e}</span>
+          </span>
+        </button>
+      `).join('');
+
+      card.innerHTML=`
+        <div class="qcard-top">
+          <div class="qnum">Q${i+1} <span class="diff-badge ${diff}">${labels[diff]}</span></div>
+          <div class="qtext">${q.q}</div>
+          ${diagHtml}
+        </div>
+        <div class="options">${optsHtml}</div>
+        <div class="result-bar" id="res-${i}"></div>
+      `;
+      main.appendChild(card);
+    });
+  });
+}
+
+function answer(qi, oi){
+  const q = QUESTIONS[qi];
+  const card = document.getElementById('qcard-'+qi);
+  const buttons = card.querySelectorAll('.opt');
+  const resBar = document.getElementById('res-'+qi);
+
+  buttons.forEach(b=> b.disabled=true);
+
+  const isCorrect = oi === q.ans;
+  if(isCorrect) correct++;
+  answered++;
+
+  buttons.forEach((b,idx)=>{
+    if(idx === q.ans){
+      b.classList.add('correct');
+    } else if(idx === oi && !isCorrect){
+      b.classList.add('wrong');
+    } else {
+      b.classList.add('neutral-reveal');
+    }
+  });
+
+  resBar.classList.add('show');
+  if(isCorrect){
+    resBar.classList.add('correct-bar');
+    resBar.innerHTML='✓ Correct!';
+    card.classList.add('answered-correct');
+  } else {
+    resBar.classList.add('wrong-bar');
+    resBar.innerHTML='✗ Incorrect — see the explanations above.';
+    card.classList.add('answered-wrong');
+  }
+
+  updateProgress();
+}
+
+renderAll();
+updateProgress();
+</script>
+</body>
+</html>
